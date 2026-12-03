@@ -134,7 +134,6 @@ namespace WpfApp4
             ReportCats.Text = $"Кошки · {cats}";
             int total = Math.Max(1, dogs + cats);
             DogsBar.Value = dogs * 100.0 / total;
-            CatsBar.Value = cats * 100.0 / total;
         }
 
         private void Account_Click(object sender, RoutedEventArgs e)

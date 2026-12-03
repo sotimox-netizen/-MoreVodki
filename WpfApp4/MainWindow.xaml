@@ -46,12 +46,6 @@
               Foreground="#78857E"
               FontSize="11" />
           </StackPanel>
-          <Button
-            x:Name="AccountButton"
-            Grid.Column="1"
-            Content="Войти в систему"
-            Click="Account_Click"
-            VerticalAlignment="Center" />
         </Grid>
       </Border>
       <TabControl

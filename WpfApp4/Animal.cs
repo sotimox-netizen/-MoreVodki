@@ -9,6 +9,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace WpfApp4
 {
+    
     public enum AnimalStatus
     {
         InShelter, // В приюте
@@ -79,7 +80,6 @@ namespace WpfApp4
         }
 
         public DateTime ArrivalDate { get; set; }
-        public string Emoji { get; set; }
         public string DisplayName => $"{Number} · {Name}";
         public string Description => $"{Species} · {Breed}";
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -97,7 +97,7 @@ namespace WpfApp4
             ArrivalDate = DateTime.Today;
         }
 
-        public Animal(string number, string name, string species, string breed, int age, double weight, EnumSex sex, AnimalStatus status, DateTime arrivalDate, string emoji)
+        public Animal(string number, string name, string species, string breed, int age, double weight, EnumSex sex, AnimalStatus status, DateTime arrivalDate)
         {
             Number = number;
             Name = name;
@@ -214,8 +214,8 @@ namespace WpfApp4
                     weight,
                     sex,
                     AnimalStatus.Available,
-                    DateTime.Today,
-                    string.Empty
+                    DateTime.Today
+
                 );
 
                 animals.Add(newAnimal);
@@ -224,6 +224,20 @@ namespace WpfApp4
 
             dialog.ShowDialog();
         }
+
+        public static ObservableCollection<Animal> SeedDataAnimal()
+        {
+            ObservableCollection<Animal> _animals = new();
+
+
+            _animals.Add(new("101", "Рыжик", "пес", "Пjтрон", 67, 18.4, EnumSex.Самец, AnimalStatus.Available, new(2026, 10, 12)));
+            _animals.Add(new("102", "Луна", "Кошка", "Британская", 1, 4.1, EnumSex.Самка, AnimalStatus.Available, new(2026, 10, 18)));
+            _animals.Add(new("103", "Бим", "Собака", "Овчарка", 5, 29.0, EnumSex.Самец, AnimalStatus.UnderTreatment, new(2026, 11, 2)));
+            _animals.Add(new("104", "Муся", "Кошка", "Метис", 3, 3.6, EnumSex.Самка, AnimalStatus.Available, new(2026, 11, 5)));
+            _animals.Add(new("105", "Тайсон", "Собака", "Лабрадор", 4, 31.2, EnumSex.Самец, AnimalStatus.Available, new(2026, 11, 8)));
+            return _animals;
+        }
+
     }
 
 }

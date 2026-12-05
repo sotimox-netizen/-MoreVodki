@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -36,7 +36,6 @@ namespace WpfApp4
             SpeciesFilter.SelectedIndex = 0;
             SexFilter.SelectedIndex = 0;
             BreedFilter.SelectedIndex = 0;
-            RequestTypeBox.SelectedIndex = 0;
             RefreshSummary();
         }
 
@@ -80,7 +79,12 @@ namespace WpfApp4
 
         private void CreateRequest_Click(object sender, RoutedEventArgs e)
         {
+            var dialog = new RequestPanel(_animals, _requests)
+            {
+                Owner = this
+            };
 
+            dialog.ShowDialog();
         }
     }
 }

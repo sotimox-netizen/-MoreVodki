@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
@@ -17,6 +17,8 @@ namespace WpfApp4
         public string Phone { get => _phone; set => _phone = value; }
         private string _pet;
         public string Pet { get => _pet; set => _pet = value; }
+        public string Status { get; set; } = "Новая";
+        public string DisplayName => $"{Date:dd.MM.yyyy} · {Client} · {Pet}";
 
         public Request(DateTime date, AnimalStatus type, string client, string phone, Animal pet)
         {
@@ -32,7 +34,6 @@ namespace WpfApp4
         {
             ObservableCollection<Request> _requests = new();
             _requests.Add(new(new DateTime(2026, 11, 24), AnimalStatus.Adopted, "Анна Смирнова", "+7 900 123-45-67", new Animal("103", "Луна", "Кошка", "Сиамская", 2, 4.5, EnumSex.Самка, AnimalStatus.Available, DateTime.Today)));
-            _requests.Add(new(new DateTime(2026, 11, 25), AnimalStatus.InShelter, "Илья Волков", "+7 901 234-56-78", new Animal("101", "Собака, щенок", "Собака", "Лабрадор", 1, 15.0, EnumSex.Самец, AnimalStatus.Available, DateTime.Today)));
             return _requests;
         }
     }

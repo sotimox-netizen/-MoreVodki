@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -30,7 +30,6 @@ namespace WpfApp4
             SpeciesFilter.SelectedIndex = 0;
             SexFilter.SelectedIndex = 0;
             BreedFilter.SelectedIndex = 0;
-            RequestTypeBox.SelectedIndex = 0;
             ProcedureBox.SelectedIndex = 0;
             MedicalDatePicker.SelectedDate = DateTime.Today;
             VetNameBox.Text = "Ветеринарный врач";
@@ -87,9 +86,13 @@ namespace WpfApp4
             RefreshSummary();
         }
 
-        private void CreateRequest_Click(object sender, RoutedEventArgs e) 
+        private void CheckRequest_Click(object sender, RoutedEventArgs e)
         {
-            
+            var dialog = new CheckRequest(_requests)
+            {
+                Owner = this
+            };
+            dialog.Show();
         }
 
         private void CreateMedical_Click(object sender, RoutedEventArgs e)

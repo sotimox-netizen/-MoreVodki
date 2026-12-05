@@ -1,4 +1,4 @@
-﻿  <Window x:Class="WpfApp4.UserApp"
+<Window x:Class="WpfApp4.UserApp"
           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
           xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -11,10 +11,11 @@
           WindowStartupLocation="CenterScreen"
           Background="#F0F0F0"
           FontFamily="Tahoma"
-          FontSize="12">    
+          FontSize="12">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
+
         </Grid.ColumnDefinitions>
         <Grid
     Grid.Column="1">
@@ -47,11 +48,16 @@
             Foreground="#78857E"
             FontSize="11" />
                     </StackPanel>
+                    <Button Grid.Column="1"
+                            Content="Подать заявку"
+                            Padding="14,8"
+                            VerticalAlignment="Center"
+                            Click="CreateRequest_Click" />
                 </Grid>
             </Border>
             <TabControl
       Grid.Row="1"
-      Margin="24,16"
+      Margin="24,10,224,16"
       x:Name="Sections"
       BorderThickness="1"
       Background="#F0F0F0">
@@ -276,10 +282,7 @@
               Text="Заявки клиентов"
               FontSize="25"
               FontWeight="Bold"
-              Foreground="#202020" />
-                            <TextBlock
-              Text="Приём животного в приют и оформление питомца в семью"
-              Foreground="#555555" />
+              Foreground="#202020" Width="1325" Height="39" />
                         </StackPanel>
                         <Grid
             Grid.Row="1">
@@ -296,7 +299,7 @@
                                 <DataGrid
                 x:Name="RequestsGrid"
                 IsReadOnly="True"
-                AutoGenerateColumns="False">
+                AutoGenerateColumns="False" Margin="0,-3,-348,0">
                                     <DataGrid.Columns>
                                         <DataGridTextColumn
                     Header="ДАТА"
@@ -322,47 +325,6 @@
                     Binding="{Binding Status}" />
                                     </DataGrid.Columns>
                                 </DataGrid>
-                            </Border>
-                            <Border
-              Grid.Column="1"
-              Background="White"
-              CornerRadius="0"
-              Padding="18">
-                                <StackPanel>
-                                    <TextBlock
-                  Text="Новая заявка"
-                  FontSize="19"
-                  FontWeight="Bold"
-                  Margin="0,0,0,12" />
-                                    <TextBlock
-                  Text="Тип обращения" />
-                                    <ComboBox
-                  x:Name="RequestTypeBox"
-                  Margin="0,4,0,9">
-                                        <ComboBoxItem
-                    Content="Принять питомца в семью" />
-                                        <ComboBoxItem
-                    Content="Передать животное в приют" />
-                                    </ComboBox>
-                                    <TextBlock
-                  Text="ФИО клиента" />
-                                    <TextBox
-                  x:Name="ClientNameBox"
-                  Margin="0,4,0,9" />
-                                    <TextBlock
-                  Text="Телефон" />
-                                    <TextBox
-                  x:Name="ClientPhoneBox"
-                  Margin="0,4,0,9" />
-                                    <TextBlock
-                  Text="Информация о питомце" />
-                                    <TextBox
-                  x:Name="RequestPetBox"
-                  Margin="0,4,0,14" />
-                                    <Button
-                  Content="Зарегистрировать заявку"
-                  Click="CreateRequest_Click" />
-                                </StackPanel>
                             </Border>
                         </Grid>
                     </Grid>

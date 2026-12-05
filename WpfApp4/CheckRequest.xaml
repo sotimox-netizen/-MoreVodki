@@ -1,0 +1,44 @@
+﻿<Window x:Class="WpfApp4.CheckRequest"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp4"
+        mc:Ignorable="d"
+        Title="CheckRequest" Height="643" Width="360">
+    <Border Background="White" CornerRadius="0" Margin="20,20,20,20" Padding="20">
+
+
+        <StackPanel VerticalAlignment="Center" Height="360">
+            <ComboBox x:Name="RequestsComboBox"
+          DisplayMemberPath="DisplayName" />
+            <TextBlock Text="Клиент:" Margin="0,0,0,10"/>
+            <TextBlock Text="{Binding SelectedItem.Client, ElementName=RequestsComboBox}" Margin="0,0,0,10"/>
+            <TextBlock Text="Телефон:" Margin="0,0,0,10"/>
+            <TextBlock Text="{Binding SelectedItem.Phone, ElementName=RequestsComboBox}" Margin="0,0,0,10"/>
+            <TextBlock Text="Питомец:" Margin="0,0,0,10"/>
+            <TextBlock Text="{Binding SelectedItem.Pet, ElementName=RequestsComboBox}" Margin="0,0,0,10"/>
+            <TextBlock Text="Тип заявки:" Margin="0,0,0,10"/>
+            <TextBlock Text="{Binding SelectedItem.Type, ElementName=RequestsComboBox}" Margin="0,0,0,10"/>
+            <TextBlock Text="Дата подачи:" Margin="0,0,0,10" />
+            <TextBlock Text="{Binding SelectedItem.Date, ElementName=RequestsComboBox}" Margin="0,0,0,10" />
+            <StackPanel>
+
+                <Button Content="Одобрить заявку"
+                Height="33" Margin="0,5,0,0"
+                Background="#ffced9" Foreground="black"
+                FontSize="14" FontWeight="SemiBold"
+                BorderThickness="0" Cursor="Hand"
+                Click="SubmitRequest_Click" />
+                
+                <Button Content="Отказать в заявке"
+                Height="33" Margin="0,5,0,0"
+                Background="#ffced9" Foreground="black"
+                FontSize="14" FontWeight="SemiBold"
+                BorderThickness="0" Cursor="Hand"
+                Click="deniedRequest_Click" />
+            </StackPanel>
+            
+        </StackPanel>
+    </Border>
+</Window>

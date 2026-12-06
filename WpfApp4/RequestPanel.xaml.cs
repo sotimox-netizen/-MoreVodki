@@ -12,6 +12,7 @@ namespace WpfApp4
         internal RequestPanel(ObservableCollection<Animal> animals, ObservableCollection<Request> requests)
         {
             InitializeComponent();
+            KeyboardNavigationBehavior.Enable(this);
             _animals = animals;
             _requests = requests;
             PetComboBox.ItemsSource = _animals;

@@ -222,6 +222,7 @@ namespace WpfApp4
                 dialog.DialogResult = true;
             };
 
+            KeyboardNavigationBehavior.Enable(dialog);
             dialog.ShowDialog();
         }
 

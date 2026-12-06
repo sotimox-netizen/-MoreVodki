@@ -27,6 +27,7 @@ namespace WpfApp4
         public UserApp()
         {
             InitializeComponent();
+            KeyboardNavigationBehavior.Enable(this);
             _animals = Animal.SeedDataAnimal();
             _requests = Request.SeedDataRequests();
             _animalView = CollectionViewSource.GetDefaultView(_animals);
@@ -54,6 +55,33 @@ namespace WpfApp4
 
             string breed = (BreedFilter?.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Все породы";
             return breed == "Все породы" || animal.Breed == breed;
+        }
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter)
+                return;
+
+            IInputElement? focused = Keyboard.FocusedElement;
+
+            if (focused is ComboBox comboBox && comboBox.IsDropDownOpen)
+                return;
+
+            if (focused is TextBox textBox && textBox.AcceptsReturn)
+                return;
+
+            if (focused is not UIElement element)
+                return;
+
+            bool isInput = element is TextBox
+                || element is ComboBox
+                || element is PasswordBox;
+
+            if (!isInput)
+                return;
+
+            e.Handled = true;
+            element.MoveFocus(
+                new TraversalRequest(FocusNavigationDirection.Next));
         }
         private void RefreshSummary()
         {

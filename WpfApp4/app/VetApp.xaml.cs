@@ -26,6 +26,7 @@ namespace WpfApp4
         public VetApp()
         {
             InitializeComponent();
+            KeyboardNavigationBehavior.Enable(this);
             _animals = Animal.SeedDataAnimal();
             _medical = Medical.SeedDataMedical();
             _animalView = CollectionViewSource.GetDefaultView(_animals);

@@ -19,6 +19,7 @@ namespace WpfApp4
         public MainWindow(Employe employe)
         {
             InitializeComponent();
+            KeyboardNavigationBehavior.Enable(this);
             _animals = Animal.SeedDataAnimal();
             _medical = Medical.SeedDataMedical();
             _requests = Request.SeedDataRequests();

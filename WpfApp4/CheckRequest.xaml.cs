@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
@@ -21,6 +21,7 @@ namespace WpfApp4
         internal CheckRequest(ObservableCollection<Request>  _requests)
         {
             InitializeComponent();
+            KeyboardNavigationBehavior.Enable(this);
             RequestsComboBox.ItemsSource = _requests;
         }
 

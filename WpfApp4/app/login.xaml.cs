@@ -20,6 +20,7 @@ namespace WpfApp4
         public login()
         {
             InitializeComponent();
+            KeyboardNavigationBehavior.Enable(this);
         }
 
         public void LoginButton_Click(object sender, RoutedEventArgs e)

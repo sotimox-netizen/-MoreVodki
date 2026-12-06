@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -11,38 +11,34 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using static WpfApp4.MainWindow;
-
 
 namespace WpfApp4
 {
     /// <summary>
-    /// Логика взаимодействия для VetApp.xaml
+    /// Логика взаимодействия для UserApp.xaml
     /// </summary>
-    public partial class VetApp : Window
+    public partial class UserApp : Window
     {
+
         private readonly ObservableCollection<Animal> _animals = new();
-        private readonly ObservableCollection<Medical> _medical = new();
+        private readonly ObservableCollection<Request> _requests = new();
+        private void Filter_Changed(object sender, RoutedEventArgs e) => _animalView?.Refresh();
         private ICollectionView? _animalView;
-        public VetApp()
+        public UserApp()
         {
             InitializeComponent();
             _animals = Animal.SeedDataAnimal();
-            _medical = Medical.SeedDataMedical();
+            _requests = Request.SeedDataRequests();
             _animalView = CollectionViewSource.GetDefaultView(_animals);
             _animalView.Filter = FilterAnimal;
-            AnimalsGrid.ItemsSource = _animals;
-            MedicalAnimalBox.ItemsSource = _animals;
-            MedicalGrid.ItemsSource = _medical;
+            AnimalsGrid.ItemsSource = _animalView;
+            RequestsGrid.ItemsSource = _requests;
             SpeciesFilter.SelectedIndex = 0;
             SexFilter.SelectedIndex = 0;
             BreedFilter.SelectedIndex = 0;
-            MedicalAnimalBox.SelectedIndex = 0;
-            MedicalDatePicker.SelectedDate = DateTime.Today;
-
-            MedicalDatePicker.SelectedDate = DateTime.Today;
             RefreshSummary();
         }
+
         private bool FilterAnimal(object item)
         {
             if (item is not Animal animal) return false;
@@ -59,9 +55,18 @@ namespace WpfApp4
             string breed = (BreedFilter?.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Все породы";
             return breed == "Все породы" || animal.Breed == breed;
         }
+        private void RefreshSummary()
+        {
+            int housed = _animals.Count(a => a.Status != AnimalStatus.Adopted);
+            int available = _animals.Count(a => a.Status == AnimalStatus.Available);
+            int treatment = _animals.Count(a => a.Status == AnimalStatus.UnderTreatment);
+            int adopted = _animals.Count(a => a.Status == AnimalStatus.Adopted);
+            InShelterMetric.Text = housed.ToString();
+            AvailableMetric.Text = available.ToString();
+            TreatmentMetric.Text = treatment.ToString();
+            
+        }
 
-
-        private void Filter_Changed(object sender, RoutedEventArgs e) => _animalView?.Refresh();
 
         private void ResetFilters_Click(object sender, RoutedEventArgs e)
         {
@@ -72,31 +77,19 @@ namespace WpfApp4
             _animalView?.Refresh();
         }
 
-        
-
-       
-
-        private void CreateMedical_Click(object sender, RoutedEventArgs e)
+        private void CreateRequest_Click(object sender, RoutedEventArgs e)
         {
-            if (MedicalAnimalBox.SelectedItem is not Animal animal || string.IsNullOrWhiteSpace(VetNameBox.Text)) { MessageBox.Show(this, "Выберите животное и укажите врача.", "Запись о приёме", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
-            string procedure = (ProcedureBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Осмотр";
-            DateTime date = MedicalDatePicker.SelectedDate ?? DateTime.Today;
-            _medical.Insert(0, new(date, animal, procedure, VetNameBox.Text.Trim()));
-            MessageBox.Show(this, "Запись добавлена в ветеринарный журнал.", "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-        private void RefreshSummary()
-        {
-            int housed = _animals.Count(a => a.Status != AnimalStatus.Adopted);
-            int available = _animals.Count(a => a.Status == AnimalStatus.Available);
-            int treatment = _animals.Count(a => a.Status == AnimalStatus.UnderTreatment);
-            int adopted = _animals.Count(a => a.Status == AnimalStatus.Adopted);
-            InShelterMetric.Text = housed.ToString();
-            AvailableMetric.Text = available.ToString();
-            TreatmentMetric.Text = treatment.ToString();
+            var dialog = new RequestPanel(_animals, _requests)
+            {
+                Owner = this
+            };
+
+            dialog.ShowDialog();
         }
 
+        private void RequestsGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
 
-
+        }
     }
-
 }

@@ -299,7 +299,7 @@
                                 <DataGrid
                 x:Name="RequestsGrid"
                 IsReadOnly="True"
-                AutoGenerateColumns="False" Margin="0,-3,-348,0">
+                AutoGenerateColumns="False" Margin="0,-3,-348,0" SelectionChanged="RequestsGrid_SelectionChanged">
                                     <DataGrid.Columns>
                                         <DataGridTextColumn
                     Header="ДАТА"
@@ -318,11 +318,8 @@
                     Width="1.1*" />
                                         <DataGridTextColumn
                     Header="ПИТОМЕЦ"
-                    Binding="{Binding Pet}"
+                    Binding="{Binding Animal}"
                     Width="1.1*" />
-                                        <DataGridTextColumn
-                    Header="СТАТУС"
-                    Binding="{Binding Status}" />
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </Border>

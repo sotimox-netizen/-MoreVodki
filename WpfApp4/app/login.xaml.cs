@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -37,15 +37,41 @@ namespace WpfApp4
             EnumRoles role = BuffEmploey.Enter_Click(employees, login, password);
 
             if (role != EnumRoles.Guest)
-                StartApp(role);
+                StartApp(role, BuffEmploey);
         }
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter)
+                return;
 
-        public void StartApp(EnumRoles role)
+            IInputElement? focused = Keyboard.FocusedElement;
+
+            if (focused is ComboBox comboBox && comboBox.IsDropDownOpen)
+                return;
+
+            if (focused is TextBox textBox && textBox.AcceptsReturn)
+                return;
+
+            if (focused is not UIElement element)
+                return;
+
+            bool isInput = element is TextBox
+                || element is ComboBox
+                || element is PasswordBox;
+
+            if (!isInput)
+                return;
+
+            e.Handled = true;
+            element.MoveFocus(
+                new TraversalRequest(FocusNavigationDirection.Next));
+        }
+        public void StartApp(EnumRoles role, Employe employe)
         {
           switch(role)
             {
                 case EnumRoles.Admin:
-                    var MainWindow = new MainWindow();
+                    var MainWindow = new MainWindow(employe);
                     MainWindow.Show();
                     this.Close();
                     break;

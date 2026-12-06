@@ -14,8 +14,9 @@ namespace WpfApp4
         private readonly ObservableCollection<Request> _requests = new();
         private readonly ObservableCollection<Medical> _medical = new();
         private ICollectionView? _animalView;
+        private readonly Employe _TotalUser;
 
-        public MainWindow()
+        public MainWindow(Employe employe)
         {
             InitializeComponent();
             _animals = Animal.SeedDataAnimal();
@@ -31,6 +32,7 @@ namespace WpfApp4
             SexFilter.SelectedIndex = 0;
             BreedFilter.SelectedIndex = 0;
             ProcedureBox.SelectedIndex = 0;
+            _TotalUser = employe;
             MedicalDatePicker.SelectedDate = DateTime.Today;
             VetNameBox.Text = "Ветеринарный врач";
             MedicalAnimalBox.SelectedIndex = 0;
@@ -102,6 +104,7 @@ namespace WpfApp4
             DateTime date = MedicalDatePicker.SelectedDate ?? DateTime.Today;
             _medical.Insert(0, new(date, animal, procedure, VetNameBox.Text.Trim()));
             MessageBox.Show(this, "Запись добавлена в ветеринарный журнал.", "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
+
         }
 
         private void RefreshSummary()

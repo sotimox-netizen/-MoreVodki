@@ -17,7 +17,6 @@ namespace WpfApp4
         public string Phone { get => _phone; set => _phone = value; }
         private string _pet;
         public string Pet { get => _pet; set => _pet = value; }
-        public string Status { get; set; } = "Новая";
         public string DisplayName => $"{Date:dd.MM.yyyy} · {Client} · {Pet}";
 
         public Request(DateTime date, AnimalStatus type, string client, string phone, Animal pet)

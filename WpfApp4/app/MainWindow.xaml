@@ -332,9 +332,7 @@
                       Header="ПИТОМЕЦ"
                       Binding="{Binding Pet}"
                       Width="1.1*" />
-                                        <DataGridTextColumn
-                      Header="СТАТУС"
-                      Binding="{Binding Status}" />
+
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </Border>
@@ -384,7 +382,7 @@
                       Binding="{Binding Date}" />
                                         <DataGridTextColumn
                       Header="ПИТОМЕЦ"
-                      Binding="{Binding Pet}"
+                      Binding="{Binding Animal}"
                       Width="1.2*" />
                                         <DataGridTextColumn
                       Header="МАНИПУЛЯЦИЯ"

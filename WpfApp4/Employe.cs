@@ -1,4 +1,4 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
 
@@ -13,7 +13,7 @@ namespace WpfApp4
     }
 
 
-    internal class Employe
+    public class Employe
     {
         public string Login
         { get; set; } = string.Empty;
@@ -61,11 +61,15 @@ namespace WpfApp4
             {
                 if (employees[i].Login == login && employees[i].HashPassword == hashedPassword)
                 {
-                    MessageBox.Show($"Добро пожаловать, {employees[i].Role}!");
-                    return employees[i].Role;
+                    Login = employees[i].Login;
+                    Role = employees[i].Role;
+                    MessageBox.Show($"Добро пожаловать, {Role}!");
+                    return Role;
                 }
+                
+                
             }
-;
+            MessageBox.Show("Неверный логин или пароль.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             return EnumRoles.Guest;
         }
     }

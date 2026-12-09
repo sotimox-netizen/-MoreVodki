@@ -9,7 +9,7 @@
           MinHeight="700"
           MinWidth="1080"
           WindowStartupLocation="CenterScreen"
-          Background="#F0F0F0"
+          Background="{StaticResource AppBackgroundBrush}"
           FontFamily="Tahoma"
           FontSize="12">
     <Grid>
@@ -26,7 +26,7 @@
         Height="*" />
             </Grid.RowDefinitions>
             <Border
-      Background="#E6E6E6"
+      Background="{StaticResource HeaderBackgroundBrush}"
       BorderBrush="#808080"
       BorderThickness="0,0,0,1">
                 <Grid
@@ -62,7 +62,7 @@
       Margin="24,10,224,16"
       x:Name="Sections"
       BorderThickness="1"
-      Background="#F0F0F0">
+      Background="{StaticResource WorkspaceBackgroundBrush}">
                 <TabItem
                     TabIndex="0"
         Header="Питомцы">

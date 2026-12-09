@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp4"
         mc:Ignorable="d"
-        Title="CheckRequest" Height="643" Width="360">
+        Title="CheckRequest" Height="643" Width="360"
+        Background="{StaticResource AppBackgroundBrush}">
     <Border Background="White" CornerRadius="0" Margin="20,20,20,20" Padding="20">
 
 

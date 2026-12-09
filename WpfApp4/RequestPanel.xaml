@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp4"
         mc:Ignorable="d"
-        Title="Подать заявку" Height="500" Width="360" WindowStartupLocation="CenterOwner">
+        Title="Подать заявку" Height="500" Width="360" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBackgroundBrush}">
     <Border Background="White" CornerRadius="10" Margin="20" Padding="20" KeyboardNavigation.TabNavigation="Cycle">
 
 

@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:WpfApp4"
         mc:Ignorable="d"
         Title="login" Height="450" Width="321"
+        Background="{StaticResource AppBackgroundBrush}"
         PreviewKeyDown="Window_PreviewKeyDown">
     <Border Background="White" CornerRadius="10" Margin="20" Padding="25" KeyboardNavigation.TabNavigation="Cycle">
         

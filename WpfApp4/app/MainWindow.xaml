@@ -8,7 +8,7 @@
   MinHeight="700"
   MinWidth="1080"
   WindowStartupLocation="CenterScreen"
-  Background="#F0F0F0"
+  Background="{StaticResource AppBackgroundBrush}"
   FontFamily="Tahoma"
   FontSize="12">
     <Grid>
@@ -24,7 +24,7 @@
           Height="*" />
             </Grid.RowDefinitions>
             <Border
-        Background="#E6E6E6"
+        Background="{StaticResource HeaderBackgroundBrush}"
         BorderBrush="#808080"
         BorderThickness="0,0,0,1">
                 <Grid
@@ -53,7 +53,7 @@
         Margin="24,16"
         x:Name="Sections"
         BorderThickness="1"
-        Background="#F0F0F0">
+        Background="{StaticResource WorkspaceBackgroundBrush}">
                 <TabItem
           Header="Питомцы">
                     <Grid
@@ -174,10 +174,20 @@
                             <DockPanel>
                                 <TextBox
                   x:Name="SearchBox"
+                  Background="{DynamicResource SearchFieldBrush}"
                   Width="220"
                   Margin="0,0,8,0"
                   ToolTip="Поиск по кличке, номеру, породе"
-                  TextChanged="Filter_Changed" />
+                  TextChanged="Filter_Changed">
+                                    <TextBox.Resources>
+                                        <LinearGradientBrush x:Key="SearchFieldBrush"
+                                                             StartPoint="0,0"
+                                                             EndPoint="0,1">
+                                            <GradientStop Color="White" Offset="0" />
+                                            <GradientStop Color="#FFF1F6FC" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </TextBox.Resources>
+                                </TextBox>
                                 <ComboBox
                   x:Name="SpeciesFilter"
                   Width="140"

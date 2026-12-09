@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#FFB3F5FE" />
+    <SolidColorBrush x:Key="WorkspaceBackgroundBrush" Color="#FFE8FBFD" />
+    <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#FFD8F9FC" />
+    <SolidColorBrush x:Key="ControlSurfaceBrush" Color="#FFE6E6E6" />
+    <SolidColorBrush x:Key="ControlBorderBrush" Color="#FF8A8A8A" />
+    <SolidColorBrush x:Key="ControlHoverBrush" Color="#FFDDEAF7" />
+    <SolidColorBrush x:Key="ControlPressedBrush" Color="#FFC8DDF3" />
+    <SolidColorBrush x:Key="ControlFocusBrush" Color="#FF3978B8" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="White" />
+    <SolidColorBrush x:Key="InputForegroundBrush" Color="#FF202020" />
+    <SolidColorBrush x:Key="DisabledForegroundBrush" Color="#FF777777" />
+
+    <CornerRadius x:Key="ControlCornerRadius">2</CornerRadius>
+</ResourceDictionary>
